@@ -1,0 +1,89 @@
+identity:
+  author: mike
+  name: count
+  label:
+    en_US: Count Documents
+    zh_Hans: 统计文档数量
+    pt_BR: Count Documents
+description:
+  human:
+    en_US: Count the number of documents in an index
+    zh_Hans: 统计索引中的文档数量
+    pt_BR: Count the number of documents in an index
+  llm: Count documents in an index, optionally filtered by a field value
+parameters:
+  - name: index
+    type: string
+    required: true
+    label:
+      en_US: Index Name
+      zh_Hans: 索引名称
+      pt_BR: Index Name
+    human_description:
+      en_US: The name of the index to count
+      zh_Hans: 要统计的索引名称
+      pt_BR: The name of the index to count
+    llm_description: index name to count documents
+    form: llm
+  - name: field
+    type: string
+    required: false
+    label:
+      en_US: Filter Field (Optional)
+      zh_Hans: 过滤字段（可选）
+      pt_BR: Filter Field (Optional)
+    human_description:
+      en_US: Optional field to filter by
+      zh_Hans: 可选的过滤字段
+      pt_BR: Optional field to filter by
+    llm_description: optional field to filter documents
+    form: llm
+  - name: value
+    type: string
+    required: false
+    label:
+      en_US: Filter Value (Optional)
+      zh_Hans: 过滤值（可选）
+      pt_BR: Filter Value (Optional)
+    human_description:
+      en_US: Optional value to filter by (requires field)
+      zh_Hans: 可选的过滤值（需要指定字段）
+      pt_BR: Optional value to filter by (requires field)
+    llm_description: optional value to filter documents
+    form: llm
+  - name: params
+    type: string
+    required: false
+    label:
+      en_US: Query Parameters
+      zh_Hans: 查询参数
+      pt_BR: Query Parameters
+    human_description:
+      en_US: |
+        Additional query parameters in JSON format (optional).
+        Common parameters: routing, preference, timeout, request_cache, etc.
+        
+        Example: {"routing":"user1","preference":"_local"}
+      zh_Hans: |
+        额外的查询参数（JSON格式，可选）。
+        常用参数：routing（路由）、preference（偏好）、timeout（超时）、request_cache（请求缓存）等。
+        
+        示例：{"routing":"user1","preference":"_local"}
+      pt_BR: |
+        Additional query parameters in JSON format (optional).
+        Common parameters: routing, preference, timeout, request_cache, etc.
+        
+        Example: {"routing":"user1","preference":"_local"}
+    llm_description: additional query parameters in JSON format
+    form: llm
+extra:
+  python:
+    source: tools/count.py
+output_schema:
+  type: object
+  properties:
+    count:
+      type: integer
+    message:
+      type: string
+

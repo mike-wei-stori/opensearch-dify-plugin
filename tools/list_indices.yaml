@@ -1,0 +1,33 @@
+identity:
+  author: mike
+  name: list_indices
+  label:
+    en_US: List Indices
+    zh_Hans: 列出索引
+    pt_BR: List Indices
+description:
+  human:
+    en_US: List all available indices with their basic information
+    zh_Hans: 列出所有可用的索引及其基本信息
+    pt_BR: List all available indices with their basic information
+  llm: Get a list of all available indices in OpenSearch
+parameters: []
+extra:
+  python:
+    source: tools/list_indices.py
+output_schema:
+  type: object
+  properties:
+    count:
+      type: integer
+    message:
+      type: string
+    indices:
+      type: array
+      items:
+        type: string
+    details:
+      type: array
+      items:
+        type: object
+

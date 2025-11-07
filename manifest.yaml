@@ -1,6 +1,6 @@
-version: 0.0.2
+version: 0.0.3
 type: plugin
-author: mark
+author: mike
 name: opensearch
 label:
   en_US: OpenSearch
@@ -8,10 +8,10 @@ label:
   zh_Hans: OpenSearch
   pt_BR: OpenSearch
 description:
-  en_US: search information by OpenSearch
-  ja_JP: search information by OpenSearch
-  zh_Hans: 使用 OpenSearch 检索信息
-  pt_BR: search information by OpenSearch
+  en_US: Simple and easy-to-use OpenSearch query tools
+  ja_JP: Simple and easy-to-use OpenSearch query tools
+  zh_Hans: 简单易用的 OpenSearch 查询工具
+  pt_BR: Simple and easy-to-use OpenSearch query tools
 icon: icon.svg
 resource:
   memory: 268435456
@@ -22,7 +22,7 @@ plugins:
   tools:
     - provider/opensearch.yaml
 meta:
-  version: 0.0.1
+  version: 0.0.3
   arch:
     - amd64
     - arm64

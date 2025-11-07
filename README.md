@@ -1,45 +1,285 @@
-## OpenSearch plugin for Dify
+## OpenSearch Plugin for Dify
 
-
-**Author:** [mark](https://github.com/exitNA)  
-**Version:** 0.0.2  
+**Author:** [mike](https://github.com/exitNA)  
+**Version:** 0.0.3  
 **Type:** tool  
 **Github Repo:** [https://github.com/exitNA/opensearch-dify-plugin.git](https://github.com/exitNA/opensearch-dify-plugin.git)  
 **Github Issues:** [issues](https://github.com/exitNA/opensearch-dify-plugin/issues)  
 
-
 ---
 
-### Description
-This plugin is used to search data in OpenSearch.
+## ✨ 特性
+
+- ✅ **无需身份验证** - 只需提供服务地址，无需账号密码
+- ✅ **简单易用** - 8个开箱即用的工具，无需编写复杂的查询语句
+- ✅ **参数化查询** - 所有查询都通过简单参数完成
+- ✅ **内置聚合统计** - 每个查询工具都支持字段统计（max/min/avg/sum/stats）
+- ✅ **时间范围筛选** - 所有查询工具都支持按时间字段过滤
+- ✅ **中文友好** - 完整的中文界面和文档
+
+## 📝 描述
+
+这是一个简化的OpenSearch查询插件，专为Dify设计。摒弃了复杂的DSL查询语法，提供了8个简单直观的查询工具。
 
 ![opensearch_plugin](_assets/home.png)
 
-## Usage
-1. setup your credential
-2. use tool in workflow
+## 🚀 快速开始
 
-### credential
-![credential](_assets/credential.png)
+### 1. 配置连接
 
-- endpoint: The endpoint of OpenSearch, such as localhost:9200
-- user: The user of OpenSearch, such as xiaoming
-- password: The password of OpenSearch user
+只需配置一个参数：
 
-### Query
-![query](_assets/query.png)
+- **Endpoint（服务地址）**：OpenSearch服务的URL
+  - 示例：`http://localhost:9200`
+  - 示例：`https://your-domain.com:9200`
 
-- index: The index of OpenSearch
-- query: The OpenSearch query dsl
-- from: The start index of OpenSearch
-- size: The size of OpenSearch
+> 注意：本插件无需账号密码，适用于内网或无需认证的OpenSearch环境
 
-**output**
-![output variable](_assets/output-variable.png)
-- total: number of total matched docs
-- message: inner status message for debug
-- result: the result document list
+### 2. 选择工具
 
-> More information about OpenSearch query dsl and paginate
-> https://opensearch.org/docs/latest/query-dsl/
-> https://opensearch.org/docs/latest/search-plugins/searching-data/paginate/#the-from-and-size-parameters
+插件提供8个简单易用的工具：
+
+| 工具 | 用途 | 难度 |
+|------|------|------|
+| 📋 **列出索引** | 查看所有可用索引 | ⭐ |
+| 🔍 **全文搜索** | 在所有字段中搜索 | ⭐ |
+| 📝 **字段匹配** | 在指定字段搜索 | ⭐⭐ |
+| 🎯 **精确匹配** | 精确匹配字段值 | ⭐⭐ |
+| 🔀 **多字段灵活查询** | 多字段查询，每个字段可选精确/模糊 | ⭐⭐⭐ |
+| 📊 **范围查询** | 数字/日期范围查询 | ⭐⭐ |
+| 🔑 **按ID查询** | 根据ID获取文档 | ⭐ |
+| 📈 **统计数量** | 统计文档数量 | ⭐ |
+
+## 📚 工具详解
+
+### 1. 列出索引 (list_indices)
+查看所有可用的索引及其信息
+- **参数**：无
+- **返回**：索引列表、文档数量、大小
+
+### 2. 全文搜索 (search_all)
+在所有字段中搜索文本，最简单的搜索方式
+- **参数**：索引名、搜索文本
+- **适用**：不确定关键词在哪个字段时使用
+
+### 3. 字段匹配 (match_query)
+在指定字段中搜索文本
+- **参数**：索引名、字段名、搜索文本
+- **适用**：明确知道要搜索的字段
+
+### 4. 精确匹配 (term_query)
+精确匹配字段值（不分词）
+- **参数**：索引名、字段名、匹配值
+- **适用**：状态、类别、ID等精确值匹配
+
+### 5. 多字段灵活查询 (multi_field_query)
+在多个字段上查询，每个字段可独立选择精确或模糊匹配
+- **参数**：索引名、字段配置（JSON数组）
+- **适用**：需要组合不同类型的查询条件
+- **示例**：`[{"field":"status","value":"active","type":"term"},{"field":"title","value":"手机","type":"match"}]`
+
+### 6. 范围查询 (range_query)
+查询数字或日期范围
+- **参数**：索引名、字段名、最小值、最大值
+- **适用**：价格区间、日期范围、数量范围
+
+### 7. 按ID查询 (get_by_id)
+根据文档ID直接获取文档
+- **参数**：索引名、文档ID
+- **适用**：已知ID，最快速的查询
+
+### 8. 统计数量 (count)
+统计文档数量
+- **参数**：索引名、可选过滤条件
+- **适用**：数据量统计、条件计数
+
+## 📖 使用示例
+
+### 示例1：搜索文章
+```
+工具：全文搜索
+索引：articles
+搜索文本：人工智能
+```
+
+### 示例2：查找已完成的订单
+```
+工具：精确匹配
+索引：orders
+字段：status
+值：completed
+```
+
+### 示例3：查询价格区间的商品
+```
+工具：范围查询
+索引：products
+字段：price
+最小值：100
+最大值：500
+```
+
+### 示例4：多字段灵活查询
+```
+工具：多字段灵活查询
+索引：products
+字段配置：[{"field":"status","value":"active","type":"term"},{"field":"title","value":"手机","type":"match"}]
+```
+**说明**：status字段精确匹配"active"，title字段模糊匹配"手机"
+
+### 示例5：查询并统计价格
+```
+工具：全文搜索
+索引：products
+搜索文本：手机
+聚合字段：price
+聚合类型：stats
+```
+**返回结果包含**：
+- 搜索到的文档列表
+- 价格统计：最小值、最大值、平均值、总和、计数
+
+### 示例6：时间范围内的订单查询
+```
+工具：精确匹配
+索引：orders
+字段：status
+匹配值：completed
+时间字段：create_time
+开始时间：2024-01-01
+结束时间：2024-12-31
+```
+**返回结果**：2024年全年已完成的订单
+
+## 🔄 对比旧版本
+
+| 特性 | 旧版本 | 新版本 |
+|------|--------|--------|
+| 身份验证 | ✅ 需要账号密码 | ❌ 无需认证 |
+| 查询方式 | 需要编写DSL | 参数化查询 |
+| 工具数量 | 2个 | 8个 |
+| 易用性 | ⭐⭐ | ⭐⭐⭐⭐⭐ |
+
+## 📊 聚合统计功能
+
+所有查询工具都支持**可选的聚合统计**功能：
+
+### 支持的聚合类型
+- `max` - 最大值
+- `min` - 最小值
+- `avg` - 平均值
+- `sum` - 总和
+- `stats` - 完整统计（包含上述所有值）
+
+### 如何使用
+在任何查询工具中添加两个可选参数：
+1. **聚合字段**：要统计的数值字段名（如：price、age、count）
+2. **聚合类型**：统计类型（max/min/avg/sum/stats）
+
+### 示例
+```
+索引：orders
+搜索文本：2024
+聚合字段：amount
+聚合类型：stats
+```
+**结果将包含**：
+- 匹配订单列表
+- amount字段的统计信息（最小值、最大值、平均值、总和、计数）
+
+## ⏰ 时间范围筛选功能
+
+所有查询工具都支持**可选的时间范围筛选**功能，可按时间字段过滤查询结果：
+
+### 如何使用
+在任何查询工具中添加三个可选参数：
+1. **时间字段** (`time_field`)：时间字段名（如：create_time、update_time、timestamp）
+2. **开始时间** (`time_start`)：时间范围的起始时间（可选）
+3. **结束时间** (`time_end`)：时间范围的结束时间（可选）
+
+### 时间格式
+支持多种时间格式：
+- ISO 8601: `2024-01-01T00:00:00Z`
+- 日期: `2024-01-01`
+- 相对时间: `now-1d`、`now-7d`、`now-1M`
+
+### 示例1：查询最近7天的数据
+```
+索引：logs
+搜索文本：error
+时间字段：timestamp
+开始时间：now-7d
+结束时间：now
+```
+
+### 示例2：查询特定日期范围
+```
+索引：orders
+字段：status
+匹配值：completed
+时间字段：create_time
+开始时间：2024-01-01
+结束时间：2024-03-31
+```
+
+### 示例3：只指定开始时间
+```
+索引：articles
+搜索文本：技术
+时间字段：publish_date
+开始时间：2024-01-01
+```
+**效果**：查询2024年1月1日之后发布的文章
+
+### 组合使用
+时间过滤可以与聚合统计组合使用：
+```
+索引：orders
+字段：status
+匹配值：completed
+时间字段：create_time
+开始时间：2024-01-01
+结束时间：2024-12-31
+聚合字段：amount
+聚合类型：sum
+```
+**结果**：2024年全年已完成订单的总金额
+
+## 📄 更多文档
+
+查看 [USAGE_GUIDE.md](USAGE_GUIDE.md) 获取详细的使用指南和示例。
+
+## ⚠️ 注意事项
+
+1. **安全性**：本插件无需身份验证，仅适用于：
+   - 内网环境
+   - 已通过VPN/防火墙保护的OpenSearch服务
+   - 测试和开发环境
+
+2. **性能优化**：
+   - 按ID查询最快
+   - 精确匹配比全文搜索快
+   - 合理使用分页参数
+
+3. **中文搜索**：确保索引使用了中文分词器（如IK分词器）
+
+## 🔗 相关链接
+
+- [OpenSearch官方文档](https://opensearch.org/docs/latest/)
+- [Dify官网](https://dify.ai/)
+
+## 📝 更新日志
+
+### v0.0.3
+- ✨ 移除账号密码认证
+- ✨ 新增8个简化查询工具
+  - 支持单字段模糊/精确匹配
+  - **多字段灵活查询**：每个字段可独立选择精确或模糊匹配
+  - 支持范围查询、ID查询、统计等
+- ✨ 所有查询工具内置聚合统计功能（max/min/avg/sum/stats）
+- ✨ 所有查询工具支持时间范围筛选
+- ✨ 移除复杂的DSL查询
+- ✨ 完善中文文档
+
+### v0.0.2
+- 初始版本，支持DSL查询

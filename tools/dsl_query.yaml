@@ -1,0 +1,122 @@
+identity:
+  author: mike
+  name: dsl_query
+  label:
+    en_US: DSL Query
+    zh_Hans: DSL查询
+    pt_BR: DSL Query
+description:
+  human:
+    en_US: Execute OpenSearch queries using DSL (Domain Specific Language) for maximum flexibility
+    zh_Hans: 使用OpenSearch DSL（领域特定语言）执行查询，提供最大的查询灵活性
+    pt_BR: Execute OpenSearch queries using DSL (Domain Specific Language) for maximum flexibility
+  llm: Execute OpenSearch queries directly using DSL JSON for maximum query flexibility
+parameters:
+  - name: index
+    type: string
+    required: true
+    label:
+      en_US: Index Name
+      zh_Hans: 索引名称
+      pt_BR: Index Name
+    human_description:
+      en_US: The name of the index to search
+      zh_Hans: 要搜索的索引名称
+      pt_BR: The name of the index to search
+    llm_description: index name to search
+    form: llm
+  - name: dsl
+    type: string
+    required: true
+    label:
+      en_US: DSL Query Body
+      zh_Hans: DSL查询体
+      pt_BR: DSL Query Body
+    human_description:
+      en_US: |
+        OpenSearch DSL query body in JSON format. This can include query, aggregations, sort, etc.
+        
+        Example: {"query":{"match":{"title":"手机"}}}
+        Example with aggregation: {"query":{"match_all":{}},"aggs":{"avg_price":{"avg":{"field":"price"}}}}
+      zh_Hans: |
+        OpenSearch DSL查询体（JSON格式）。可以包含query、aggregations、sort等。
+        
+        示例：{"query":{"match":{"title":"手机"}}}
+        带聚合的示例：{"query":{"match_all":{}},"aggs":{"avg_price":{"avg":{"field":"price"}}}}
+      pt_BR: |
+        OpenSearch DSL query body in JSON format. This can include query, aggregations, sort, etc.
+        
+        Example: {"query":{"match":{"title":"手机"}}}
+        Example with aggregation: {"query":{"match_all":{}},"aggs":{"avg_price":{"avg":{"field":"price"}}}}
+    llm_description: OpenSearch DSL query body in JSON format
+    form: llm
+  - name: from
+    type: number
+    required: false
+    default: 0
+    label:
+      en_US: From
+      zh_Hans: 起始位置
+      pt_BR: From
+    human_description:
+      en_US: Starting position for pagination
+      zh_Hans: 分页的起始位置
+      pt_BR: Starting position for pagination
+    llm_description: starting position for pagination
+    form: llm
+  - name: size
+    type: number
+    required: false
+    default: 10
+    label:
+      en_US: Size
+      zh_Hans: 返回数量
+      pt_BR: Size
+    human_description:
+      en_US: Maximum number of results to return
+      zh_Hans: 最大返回结果数量
+      pt_BR: Maximum number of results to return
+    llm_description: maximum number of results
+    form: llm
+  - name: params
+    type: string
+    required: false
+    label:
+      en_US: Query Parameters
+      zh_Hans: 查询参数
+      pt_BR: Query Parameters
+    human_description:
+      en_US: |
+        Additional query parameters in JSON format (optional).
+        Common parameters: routing, preference, timeout, request_cache, etc.
+        
+        Example: {"routing":"user1","preference":"_local"}
+      zh_Hans: |
+        额外的查询参数（JSON格式，可选）。
+        常用参数：routing（路由）、preference（偏好）、timeout（超时）、request_cache（请求缓存）等。
+        
+        示例：{"routing":"user1","preference":"_local"}
+      pt_BR: |
+        Additional query parameters in JSON format (optional).
+        Common parameters: routing, preference, timeout, request_cache, etc.
+        
+        Example: {"routing":"user1","preference":"_local"}
+    llm_description: additional query parameters in JSON format
+    form: llm
+extra:
+  python:
+    source: tools/dsl_query.py
+output_schema:
+  type: object
+  properties:
+    total:
+      type: integer
+    message:
+      type: string
+    result:
+      type: array
+      items:
+        type: object
+    aggregation:
+      type: object
+

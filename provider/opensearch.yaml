@@ -1,5 +1,5 @@
 identity:
-  author: mark
+  author: mike
   name: opensearch
   label:
     en_US: OpenSearch
@@ -19,48 +19,25 @@ credentials_for_provider:
       zh_Hans: 服务地址
       pt_BR: Endpoint
     placeholder:
-      en_US: host:port,...
-      zh_Hans: host:port,...
-      pt_BR: host:port,...
+      en_US: http://host:port or https://host:port
+      zh_Hans: http://host:port 或 https://host:port
+      pt_BR: http://host:port or https://host:port
     help:
-      en_US: Get your OpenSearch endpoint from your provider
-      zh_Hans: 从您的OpenSearch服务商那里获取您的endpoint
-      pt_BR: Get your OpenSearch endpoint from your provider
-    url: https://opensearch-project.github.io/opensearch-py/api-ref/clients/opensearch_client.html
-  user:
-    type: text-input
-    required: true
-    label:
-      en_US: User
-      zh_Hans: 用户名
-      pt_BR: User
-    placeholder:
-      en_US: Please input your user name
-      zh_Hans: 请输入你的用户名
-      pt_BR: Please input your user name
-    help:
-      en_US: Get your user name
-      zh_Hans: 您在OpenSearch服务商那里设置的账号名称
-      pt_BR: Get your user name
-    url: https://opensearch-project.github.io/opensearch-py/api-ref/clients/opensearch_client.html
-  password:
-    type: secret-input
-    required: false
-    label:
-      en_US: password
-      zh_Hans: 密码
-      pt_BR: password
-    placeholder:
-      en_US: Please input your password
-      zh_Hans: 请输入你的密码
-      pt_BR: Please input your password
-    help:
-      en_US: Get your password
-      zh_Hans: 您在OpenSearch服务商那里设置的密码
-      pt_BR: Get your password
+      en_US: OpenSearch endpoint URL (no authentication required)
+      zh_Hans: OpenSearch服务地址（无需身份验证）
+      pt_BR: OpenSearch endpoint URL (no authentication required)
     url: https://opensearch-project.github.io/opensearch-py/api-ref/clients/opensearch_client.html
 tools:
-  - tools/query.yaml
+  - tools/list_indices.yaml
+  - tools/search_all.yaml
+  - tools/match_query.yaml
+  - tools/multi_field_query.yaml
+  - tools/term_query.yaml
+  - tools/range_query.yaml
+  - tools/get_by_id.yaml
+  - tools/count.yaml
+  - tools/dsl_query.yaml
+  - tools/dsl_count.yaml
 extra:
   python:
     source: provider/opensearch.py

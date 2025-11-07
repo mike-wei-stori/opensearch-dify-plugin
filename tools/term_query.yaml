@@ -1,0 +1,188 @@
+identity:
+  author: mike
+  name: term_query
+  label:
+    en_US: Exact Match
+    zh_Hans: 精确匹配
+    pt_BR: Exact Match
+description:
+  human:
+    en_US: Exact match for a field value (no tokenization)
+    zh_Hans: 精确匹配字段值（不分词）
+    pt_BR: Exact match for a field value (no tokenization)
+  llm: Find documents where a field exactly matches a value (no tokenization)
+parameters:
+  - name: index
+    type: string
+    required: true
+    label:
+      en_US: Index Name
+      zh_Hans: 索引名称
+      pt_BR: Index Name
+    human_description:
+      en_US: The name of the index to search
+      zh_Hans: 要搜索的索引名称
+      pt_BR: The name of the index to search
+    llm_description: index name to search
+    form: llm
+  - name: field
+    type: string
+    required: true
+    label:
+      en_US: Field Name
+      zh_Hans: 字段名称
+      pt_BR: Field Name
+    human_description:
+      en_US: The field to match (e.g., status, category, user_id)
+      zh_Hans: 要匹配的字段（如：status、category、user_id）
+      pt_BR: The field to match (e.g., status, category, user_id)
+    llm_description: field name to match exactly
+    form: llm
+  - name: value
+    type: string
+    required: true
+    label:
+      en_US: Value
+      zh_Hans: 匹配值
+      pt_BR: Value
+    human_description:
+      en_US: The exact value to match
+      zh_Hans: 要精确匹配的值
+      pt_BR: The exact value to match
+    llm_description: exact value to match
+    form: llm
+  - name: from
+    type: number
+    required: false
+    default: 0
+    label:
+      en_US: From
+      zh_Hans: 起始位置
+      pt_BR: From
+    human_description:
+      en_US: Starting position for pagination
+      zh_Hans: 分页的起始位置
+      pt_BR: Starting position for pagination
+    llm_description: starting position for pagination
+    form: llm
+  - name: size
+    type: number
+    required: false
+    default: 10
+    label:
+      en_US: Size
+      zh_Hans: 返回数量
+      pt_BR: Size
+    human_description:
+      en_US: Maximum number of results to return
+      zh_Hans: 最大返回结果数量
+      pt_BR: Maximum number of results to return
+    llm_description: maximum number of results
+    form: llm
+  - name: agg_field
+    type: string
+    required: false
+    label:
+      en_US: Aggregation Field
+      zh_Hans: 聚合字段
+      pt_BR: Aggregation Field
+    human_description:
+      en_US: Field name for aggregation statistics (optional)
+      zh_Hans: 用于聚合统计的字段名（可选）
+      pt_BR: Field name for aggregation statistics (optional)
+    llm_description: field name for aggregation
+    form: llm
+  - name: agg_type
+    type: string
+    required: false
+    label:
+      en_US: Aggregation Type
+      zh_Hans: 聚合类型
+      pt_BR: Aggregation Type
+    human_description:
+      en_US: Aggregation type (max/min/avg/sum/stats)
+      zh_Hans: 聚合类型（max/min/avg/sum/stats）
+      pt_BR: Aggregation type (max/min/avg/sum/stats)
+    llm_description: aggregation type
+    form: llm
+  - name: time_field
+    type: string
+    required: false
+    label:
+      en_US: Time Field
+      zh_Hans: 时间字段
+      pt_BR: Time Field
+    human_description:
+      en_US: Time field name for filtering (optional)
+      zh_Hans: 用于时间过滤的字段名（可选）
+      pt_BR: Time field name for filtering (optional)
+    llm_description: time field name for filtering
+    form: llm
+  - name: time_start
+    type: string
+    required: false
+    label:
+      en_US: Start Time
+      zh_Hans: 开始时间
+      pt_BR: Start Time
+    human_description:
+      en_US: Start time for time range filter (e.g., 2024-01-01 or now-7d)
+      zh_Hans: 时间范围的开始时间（如：2024-01-01 或 now-7d）
+      pt_BR: Start time for time range filter (e.g., 2024-01-01 or now-7d)
+    llm_description: start time for filtering
+    form: llm
+  - name: time_end
+    type: string
+    required: false
+    label:
+      en_US: End Time
+      zh_Hans: 结束时间
+      pt_BR: End Time
+    human_description:
+      en_US: End time for time range filter (e.g., 2024-12-31 or now)
+      zh_Hans: 时间范围的结束时间（如：2024-12-31 或 now）
+      pt_BR: End time for time range filter (e.g., 2024-12-31 or now)
+    llm_description: end time for filtering
+    form: llm
+  - name: params
+    type: string
+    required: false
+    label:
+      en_US: Query Parameters
+      zh_Hans: 查询参数
+      pt_BR: Query Parameters
+    human_description:
+      en_US: |
+        Additional query parameters in JSON format (optional).
+        Common parameters: routing, preference, timeout, request_cache, etc.
+        
+        Example: {"routing":"user1","preference":"_local"}
+      zh_Hans: |
+        额外的查询参数（JSON格式，可选）。
+        常用参数：routing（路由）、preference（偏好）、timeout（超时）、request_cache（请求缓存）等。
+        
+        示例：{"routing":"user1","preference":"_local"}
+      pt_BR: |
+        Additional query parameters in JSON format (optional).
+        Common parameters: routing, preference, timeout, request_cache, etc.
+        
+        Example: {"routing":"user1","preference":"_local"}
+    llm_description: additional query parameters in JSON format
+    form: llm
+extra:
+  python:
+    source: tools/term_query.py
+output_schema:
+  type: object
+  properties:
+    total:
+      type: integer
+    message:
+      type: string
+    result:
+      type: array
+      items:
+        type: object
+    aggregation:
+      type: object
+
